@@ -652,9 +652,9 @@ Register new i18n risks (`R-15`, `R-16`) in `test-plan.md`, update PRD Non-Goal 
 
 #### Automated
 
-- [x] 1.1 Unit tests pass including new locale.test.ts and translations.test.ts (`npm run test`)
-- [x] 1.2 Linting and strict TypeScript checks pass (`npm run lint`)
-- [x] 1.3 Astro build succeeds on Cloudflare adapter (`npm run build`)
+- [x] 1.1 Unit tests pass including new locale.test.ts and translations.test.ts (`npm run test`) — 5b485f3
+- [x] 1.2 Linting and strict TypeScript checks pass (`npm run lint`) — 5b485f3
+- [x] 1.3 Astro build succeeds on Cloudflare adapter (`npm run build`) — 5b485f3
 - [ ] 1.6 Existing E2E specs pass with Polish specs pinned to `pl-PL` (`npm run test:e2e`)
 
 #### Manual

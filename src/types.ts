@@ -1,7 +1,17 @@
 export type Locale = "pl" | "en";
 
-export type BodyAreaTag =
-  "eyes" | "neck" | "shoulders" | "lower_back" | "glutes_hips" | "wrists_hands" | "random" | "general";
+export const BODY_AREA_TAGS = [
+  "eyes",
+  "neck",
+  "shoulders",
+  "lower_back",
+  "glutes_hips",
+  "wrists_hands",
+  "random",
+  "general",
+] as const;
+
+export type BodyAreaTag = (typeof BODY_AREA_TAGS)[number];
 
 export type QuickPickKey = Exclude<BodyAreaTag, "shoulders">;
 
