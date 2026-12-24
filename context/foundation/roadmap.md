@@ -3,7 +3,7 @@ project: PomoStretch
 version: 1
 status: locked
 created: 2026-07-10
-updated: 2026-09-13
+updated: 2026-12-24
 context_type: greenfield
 owner: solo
 timeline_budget:
@@ -1359,6 +1359,7 @@ This roadmap is a **living document** — it evolves as implementation reveals u
 - **2026-07-28**: Milestone M4 (Exercise Selection & Sequence) completed. Rule engine implementation.
 - **2026-08-01**: Milestone M5 (Break History CRUD) completed.
 - **2026-08-02**: Milestone M7 (UAT & Feedback Polish) completed. Polskie etykiety, notyfikacje dźwiękowe/tytułowe, przerwa Idle Break oraz baza 25 ilustrowanych ćwiczeń wdrożona na środowisko DEV.
+- **2026-12-24**: Added Post-MVP Backlog (`S-01`..`S-07`) tracking active `i18n-pl-en` (`plan_reviewed`) and 6 follow-up vertical slices ready for `/10x-new <change-id>` → `/10x-plan <change-id>`.
 
 ---
 
@@ -1405,4 +1406,67 @@ This roadmap is a **living document** — it evolves as implementation reveals u
 
 ---
 
-**Roadmap complete.** Next step: `/10x-new <change-id>` to create per-milestone implementation plans.
+## Post-MVP Backlog (Candidate Slices — Ready for `/10x-new`)
+
+> **10xDevs workflow convention**: Keep `context/changes/` strictly for **in-flight** work (`context/changes/README.md`). Future ideas live here in `context/foundation/roadmap.md` as scoped vertical slices with stable `Change ID`s. When ready to start one, run:
+> `/10x-new <change-id>` → `/10x-plan <change-id>` → `/10x-plan-review <change-id>` → `/10x-tdd` / `/10x-implement` → `/10x-archive <change-id>`.
+
+### At a Glance (Post-MVP Backlog Handoff)
+
+| ID   | Change ID                 | Outcome (user can …)                                                                                                                              | Prerequisites                                      | Status                                                    | Next Command                       |
+| ---- | ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------- | --------------------------------------------------------- | ---------------------------------- |
+| S-01 | `i18n-pl-en`              | Use PomoStretch end-to-end in English or Polish (auto-detected, switchable, all 73 DB exercises + History localized)                              | M1–M8                                              | `plan_reviewed` (active in `context/changes/i18n-pl-en/`) | `/10x-tdd i18n-pl-en phase 1`      |
+| S-02 | `web-audio-chime`         | Hear a gentle zero-asset Web Audio chime on Pomodoro/exercise expiry and mute/unmute audio per device                                             | `S-01` (for PL/EN mute labels)                     | `proposed`                                                | `/10x-new web-audio-chime`         |
+| S-03 | `history-exercise-names`  | See the actual localized exercise titles performed in each Break History entry alongside notes                                                    | `S-01` (`exercise_translation`)                    | `proposed`                                                | `/10x-new history-exercise-names`  |
+| S-04 | `native-dialogs-polish`   | Confirm session abandon/deletion and see save errors via native glassmorphic `Dialog` / inline banners instead of browser `alert()` / `confirm()` | `S-01`                                             | `proposed`                                                | `/10x-new native-dialogs-polish`   |
+| S-05 | `timer-duration-presets`  | Pick from bounded Pomodoro presets (`15m / 25m / 45m` + `1m` quick demo) before starting a focus session                                          | `S-01`                                             | `proposed`                                                | `/10x-new timer-duration-presets`  |
+| S-06 | `pain-memory-bias`        | Receive break recommendations gently biased toward body areas repeatedly reported across their last 5 sessions                                    | `S-01` (canonical `QuickPickKey` / `derived_tags`) | `proposed`                                                | `/10x-new pain-memory-bias`        |
+| S-07 | `landing-stretch-preview` | Try one instant 60-second illustrated desk stretch right from `/` before creating an account                                                      | `S-01`                                             | `proposed`                                                | `/10x-new landing-stretch-preview` |
+
+### Slice Details
+
+#### S-02: Zero-Asset Web Audio Chime & Mute Toggle (`web-audio-chime`)
+
+- **Outcome:** User hears a pleasant, non-jarring two-tone Web Audio API chime when a Pomodoro focus session or per-exercise countdown finishes, with a persistent mute/unmute toggle in `localStorage`.
+- **Codebase grounding:** `src/components/PomodoroTimer.tsx:41` currently calls `new Audio("/chime.mp3").play()`, which silently 404s because `public/chime.mp3` does not exist; `src/components/hooks/useExerciseSequence.ts:140-157` auto-advances silently when an exercise timer hits `0`.
+- **Parallel with:** `S-03`, `S-04`, `S-05`, `S-06`, `S-07` (after `S-01` lands).
+- **Risk:** Browser autoplay policy blocks `AudioContext` until first user gesture — unlock/resume `AudioContext` on the user's `"Start"` / `"Done"` button click.
+
+#### S-03: Localized Exercise Names in Break History (`history-exercise-names`)
+
+- **Outcome:** User sees the 1–3 localized exercise names (`"Chin tuck"`, `"Upper trap stretch"`) on each card in `/history` instead of only `"Completed: 2 | Skipped: 1"`, making session notes actionable.
+- **Codebase grounding:** `public.break_session` already persists `selected_exercise_ids uuid[]`, while `src/pages/history.astro` and `src/components/HistoryList.tsx:142-145` currently display counts only. Join or batch-lookup `exercise` + `exercise_translation` on SSR in `history.astro` and pass a `Record<string, string>` ID→title map (with graceful fallback if an old UUID was deleted).
+- **Parallel with:** `S-02`, `S-04`, `S-05`, `S-06`.
+- **Risk:** Historical `rls-security.spec.ts` or legacy rows with synthetic UUIDs must degrade gracefully without breaking card layout.
+
+#### S-04: Glassmorphic Confirmations & Inline Error Feedback (`native-dialogs-polish`)
+
+- **Outcome:** User confirms destructive actions (abandoning an active Pomodoro, deleting a History entry) and sees network/save errors through accessible shadcn `Dialog` modals and inline banners matching the cosmic UI, eliminating raw browser `window.alert` / `window.confirm` dialogs.
+- **Codebase grounding:** `src/components/HistoryList.tsx:51,54,61,70,73` (`alert`/`confirm`) and `src/components/PomodoroTimer.tsx:188` (`window.confirm`), reusing existing `src/components/ui/dialog.tsx` and `Banner` styling.
+- **Parallel with:** `S-02`, `S-03`, `S-05`, `S-06`.
+- **Risk:** Check E2E specs (`rls-security.spec.ts`, `us-01.spec.ts`, `i18n.spec.ts`) to ensure no test relies on Playwright `page.on("dialog")`.
+
+#### S-05: Bounded Pomodoro Duration Presets (`timer-duration-presets`)
+
+- **Outcome:** User can select `15 min`, `25 min` (default), `45 min` (deep work), or `1 min` (quick colleague demo) on the idle timer card before starting a session, persisted as last-used preference in `localStorage`.
+- **Codebase grounding:** Narrowly lifts PRD Non-Goal #11 (`context/foundation/prd.md:208`) without free-form minute inputs; `TimerState.durationMs` in `src/types.ts:3` and `src/components/PomodoroTimer.tsx:7` already parameterizes `durationMs` dynamically.
+- **Parallel with:** `S-02`, `S-03`, `S-04`, `S-06`.
+- **Risk:** Ensure `handleResumeWork` in `useExerciseSequence.ts:192` reuses the user's selected preset duration rather than hardcoding `25 * 60 * 1000`.
+
+#### S-06: Pain-Memory Recommendation Bias (`pain-memory-bias`)
+
+- **Outcome:** User who repeatedly reports the same sore area across recent breaks receives gentle priority toward that area when selecting `"Surprise me"` or multi-tag inputs, while still honoring the FR-019 no-repeat rule.
+- **Codebase grounding:** Planned post-MVP evolution in `context/foundation/prd.md:172-176` (`## Business Logic`); pure extension to `src/lib/rule-engine.ts` (`selectExercises` accepting optional `recentTags?: BodyAreaTag[]` derived from the user's last 5 `break_session` rows).
+- **Parallel with:** `S-02`, `S-03`, `S-04`, `S-05`.
+- **Risk:** Over-biasing could starve variety on `"Surprise me"` — cap bias to 1 weighted slot out of 3 exercises and cover with deterministic unit tests in `rule-engine.test.ts`.
+
+#### S-07: Zero-Signup Landing Page Stretch Preview (`landing-stretch-preview`)
+
+- **Outcome:** A colleague visiting a shared link (`/` or `/?lang=en`) can click `"Try a 60s desk stretch"` on the landing page to preview one interactive illustrated stretch immediately before signing up.
+- **Codebase grounding:** `src/components/Welcome.astro` + localized 7-item `getFallbackExerciseCatalog(locale)` from `src/lib/exercise-catalog.ts` (requires zero anon DB access to `public.exercise`, preserving strict `authenticated`-only Supabase RLS).
+- **Parallel with:** `S-02`, `S-03`, `S-04`, `S-05`, `S-06`.
+- **Risk:** Keep landing page bundle tiny (`client:idle` or `client:visible` island, or modal trigger) and preserve existing `landing-page.spec.ts` (`R-14`) primary signup CTA assertions.
+
+---
+
+**Roadmap complete.** Next step: finish `i18n-pl-en` (`/10x-tdd i18n-pl-en phase 1`), or run `/10x-new <change-id>` from the Post-MVP Backlog above when starting a follow-up slice.
