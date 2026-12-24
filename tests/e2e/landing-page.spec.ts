@@ -1,5 +1,7 @@
 import { test, expect } from "@playwright/test";
 
+test.use({ locale: "pl-PL" });
+
 // Covers R-14: Landing page rendering and unauthenticated entry flow
 test.describe("Landing Page (Unauthenticated)", () => {
   test("renders hero content and navigates to signup", async ({ page }) => {

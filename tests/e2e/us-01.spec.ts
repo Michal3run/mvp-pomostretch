@@ -1,6 +1,8 @@
 // Covers R-03: Full US-01 Pomodoro cycle has no dead-ends (integration gap check).
 import { test, expect } from "@playwright/test";
 
+test.use({ locale: "pl-PL" });
+
 test.describe("US-01: Happy Path Pomodoro cycle", () => {
   // Full Pomodoro cycle (signup → signin → timer → break → exercises → return)
   // can exceed 30s in CI with slow Supabase auth propagation.

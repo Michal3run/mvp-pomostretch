@@ -1,6 +1,8 @@
 // Covers R-04: Quick-pick selection flow returns exercises and starts sequence
 import { test, expect } from "@playwright/test";
 
+test.use({ locale: "pl-PL" });
+
 test.describe("Break Input Form", () => {
   test("Zaskocz mnie button selects a random exercise", async ({ page }) => {
     test.setTimeout(60_000);

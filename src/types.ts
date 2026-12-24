@@ -1,3 +1,10 @@
+export type Locale = "pl" | "en";
+
+export type BodyAreaTag =
+  "eyes" | "neck" | "shoulders" | "lower_back" | "glutes_hips" | "wrists_hands" | "random" | "general";
+
+export type QuickPickKey = Exclude<BodyAreaTag, "shoulders">;
+
 export interface TimerState {
   startedAt: number;
   durationMs: number;
