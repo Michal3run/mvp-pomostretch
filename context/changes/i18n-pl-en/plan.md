@@ -666,9 +666,9 @@ Register new i18n risks (`R-15`, `R-16`) in `test-plan.md`, update PRD Non-Goal 
 
 #### Automated
 
-- [x] 2.1 All unit tests pass for bilingual auth errors, English keywords, and quick-pick normalization (`npm run test`)
-- [x] 2.2 Linting passes with zero warnings/errors (`npm run lint`)
-- [x] 2.3 Astro build succeeds (`npm run build`)
+- [x] 2.1 All unit tests pass for bilingual auth errors, English keywords, and quick-pick normalization (`npm run test`) — 16aaaf7
+- [x] 2.2 Linting passes with zero warnings/errors (`npm run lint`) — 16aaaf7
+- [x] 2.3 Astro build succeeds (`npm run build`) — 16aaaf7
 
 #### Manual
 
@@ -679,10 +679,10 @@ Register new i18n risks (`R-15`, `R-16`) in `test-plan.md`, update PRD Non-Goal 
 
 #### Automated
 
-- [ ] 3.1 Migration applies cleanly and is idempotent on re-run
-- [ ] 3.2 SQL coverage check confirms 73 `pl` and 73 `en` rows with 0 missing English translations
-- [ ] 3.3 RLS verification confirms `anon` is denied and `authenticated` has read-only `SELECT` access
-- [ ] 3.4 Unit tests, lint, and build pass (`npm run test && npm run lint && npm run build`)
+- [x] 3.1 Migration applies cleanly and is idempotent on re-run
+- [x] 3.2 SQL coverage check confirms 73 `pl` and 73 `en` rows with 0 missing English translations
+- [x] 3.3 RLS verification confirms `anon` is denied and `authenticated` has read-only `SELECT` access
+- [x] 3.4 Unit tests, lint, and build pass (`npm run test && npm run lint && npm run build`)
 
 #### Manual
 

@@ -18,15 +18,39 @@ try {
   return Astro.redirect("/break-input");
 }
 
+interface ExerciseTranslationRow {
+  locale: string;
+  name: string;
+  description: string;
+}
+
+interface ExerciseWithTranslationRow extends Exercise {
+  exercise_translation?: ExerciseTranslationRow[] | null;
+}
+
+const locale = Astro.locals.locale;
 const supabase = Astro.locals.supabase;
 let catalog: Exercise[] = [];
 
 if (supabase) {
-  const { data, error } = await supabase.from("exercise").select("*");
+  const { data, error } = await supabase
+    .from("exercise")
+    .select(
+      "id, name, description, duration_seconds, body_areas, image, created_at, exercise_translation(locale, name, description)",
+    )
+    .eq("exercise_translation.locale", locale);
   if (error) {
     console.error("Failed to fetch exercise catalog:", error);
   } else {
-    catalog = data as Exercise[];
+    const rows = (data as ExerciseWithTranslationRow[] | null) ?? [];
+    catalog = rows.map((row) => {
+      const { exercise_translation, ...base } = row;
+      return {
+        ...base,
+        name: exercise_translation?.[0]?.name ?? base.name,
+        description: exercise_translation?.[0]?.description ?? base.description,
+      };
+    });
   }
 }
 ---
