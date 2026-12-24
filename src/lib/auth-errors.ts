@@ -1,12 +1,18 @@
-export function translateAuthError(rawError: string | null | undefined): string | null {
+import type { Locale } from "@/types";
+import { getTranslations } from "@/lib/i18n";
+
+export function translateAuthError(rawError: string | null | undefined, locale: Locale = "pl"): string | null {
   if (!rawError) return null;
+
+  const { serverErrors } = getTranslations(locale).auth;
   const mapping: Record<string, string> = {
-    "Invalid login credentials": "Nieprawidłowy adres email lub hasło.",
-    "User already registered": "Użytkownik o tym adresie email już istnieje.",
-    "Email not confirmed": "Adres email nie został potwierdzony.",
-    "Password should be at least 6 characters": "Hasło musi mieć co najmniej 6 znaków.",
-    "Email and password are required": "Adres e-mail i hasło są wymagane.",
-    "Supabase is not configured": "Błąd konfiguracji bazy danych.",
+    "Invalid login credentials": serverErrors.invalidCredentials,
+    "User already registered": serverErrors.userAlreadyRegistered,
+    "Email not confirmed": serverErrors.emailNotConfirmed,
+    "Password should be at least 6 characters": serverErrors.passwordTooShort,
+    "Email and password are required": serverErrors.emailAndPasswordRequired,
+    "Supabase is not configured": serverErrors.supabaseNotConfigured,
   };
-  return mapping[rawError] ?? "Wystąpił błąd autoryzacji. Spróbuj ponownie.";
+
+  return mapping[rawError] ?? serverErrors.generic;
 }

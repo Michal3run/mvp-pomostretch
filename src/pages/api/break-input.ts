@@ -1,9 +1,8 @@
 import type { APIRoute } from "astro";
+import { z } from "zod";
+import { parseBreakInputTags, resolveQuickPickKey } from "@/lib/break-input-parser";
 
 export const prerender = false;
-
-import { z } from "zod";
-import { parseBreakInputTags } from "@/lib/break-input-parser";
 
 const formSchema = z
   .object({
@@ -17,7 +16,7 @@ const formSchema = z
       return Boolean(qp?.length) || Boolean(ft?.length);
     },
     {
-      message: "Wybierz opcję lub wpisz własną",
+      message: "empty_input",
     },
   );
 
@@ -49,17 +48,23 @@ export const POST: APIRoute = async (context) => {
 
   let kind: "quick_pick" | "free_text" = "quick_pick";
   let value = "";
+  let tags: string[] = [];
 
-  const textToAnalyze = quickPick ?? freeText ?? "";
   if (quickPick) {
     kind = "quick_pick";
-    value = quickPick;
+    const canonicalKey = resolveQuickPickKey(quickPick);
+    if (canonicalKey) {
+      value = canonicalKey;
+      tags = [canonicalKey];
+    } else {
+      value = quickPick;
+      tags = parseBreakInputTags(quickPick);
+    }
   } else if (freeText) {
     kind = "free_text";
     value = freeText;
+    tags = parseBreakInputTags(freeText);
   }
-
-  const tags = parseBreakInputTags(textToAnalyze);
 
   const cookieValue = JSON.stringify({ kind, value, tags });
 

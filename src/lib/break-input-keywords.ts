@@ -1,12 +1,16 @@
+import type { BodyAreaTag, QuickPickKey } from "@/types";
+
+export type { BodyAreaTag, QuickPickKey } from "@/types";
+
 /**
  * Mapping of body area tags to their recognizable Polish and English keywords/stems.
  *
  * Keys align with the database body_areas taxonomy and rule-engine categories.
  */
-export const BODY_AREA_KEYWORD_MAP: Record<string, readonly string[]> = {
-  eyes: ["oczy", "ocz", "wzrok", "eye"],
-  neck: ["kark", "szyj", "neck"],
-  shoulders: ["bark", "ramion", "shoulder"],
+export const BODY_AREA_KEYWORD_MAP = {
+  eyes: ["oczy", "ocz", "wzrok", "eye", "vision", "sight", "screen", "eye strain", "eyestrain", "blurry", "monitor"],
+  neck: ["kark", "szyj", "neck", "cervical", "nape", "traps", "headache"],
+  shoulders: ["bark", "ramion", "shoulder", "upper back", "scapula", "rotator", "chest"],
   lower_back: [
     "plecy",
     "lędźw",
@@ -19,6 +23,11 @@ export const BODY_AREA_KEYWORD_MAP: Record<string, readonly string[]> = {
     "kregoslup",
     "back",
     "lumbar",
+    "spine",
+    "spinal",
+    "waist",
+    "posture",
+    "slouch",
   ],
   glutes_hips: [
     "dupa",
@@ -35,12 +44,16 @@ export const BODY_AREA_KEYWORD_MAP: Record<string, readonly string[]> = {
     "biodr",
     "gruszkowat",
     "kulszow",
-    "rwa",
+    "rwa ",
     "siedzen",
     "butt",
     "glute",
     "hip",
     "piriformis",
+    "sciatic",
+    "pelvis",
+    "hamstring",
+    "tailbone",
   ],
   wrists_hands: [
     "nadgarst",
@@ -58,9 +71,47 @@ export const BODY_AREA_KEYWORD_MAP: Record<string, readonly string[]> = {
     "hand",
     "finger",
     "forearm",
+    "carpal",
+    "tunnel",
+    "mouse",
+    "keyboard",
+    "typing",
+    "palm",
+    "thumb",
+    "elbow",
+    "tendon",
   ],
-  random: ["zaskocz", "losow", "miks", "dowoln", "random"],
-  general: ["ogóln", "wszystko", "general"],
-} as const;
+  random: ["zaskocz", "losow", "miks", "dowoln", "random", "surprise", "mix", "shuffle", "anything"],
+  general: ["ogóln", "wszystko", "general", "everything", "full body", "whole body"],
+} as const satisfies Record<BodyAreaTag, readonly string[]>;
 
-export type BodyAreaTag = keyof typeof BODY_AREA_KEYWORD_MAP;
+export const QUICK_PICK_KEYS: readonly QuickPickKey[] = [
+  "eyes",
+  "neck",
+  "lower_back",
+  "glutes_hips",
+  "wrists_hands",
+  "random",
+];
+
+export const LEGACY_QUICK_PICK_MAP: Record<string, QuickPickKey> = {
+  // Canonical keys
+  eyes: "eyes",
+  neck: "neck",
+  lower_back: "lower_back",
+  glutes_hips: "glutes_hips",
+  wrists_hands: "wrists_hands",
+  random: "random",
+  general: "general",
+  // Current & legacy Polish quick-pick labels (lowercase for case-insensitive lookup)
+  "oczy i wzrok": "eyes",
+  "kark i szyja": "neck",
+  "lędźwie i plecy": "lower_back",
+  "pośladki i biodra": "glutes_hips",
+  "dłonie i nadgarstki": "wrists_hands",
+  "zaskocz mnie": "random",
+  "tylko oczy": "eyes",
+  "tylko kark": "neck",
+  ogólne: "general",
+  przerwa: "general",
+};
