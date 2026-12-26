@@ -1,1 +1,6 @@
+# Block staged secrets (.env, .dev.vars, private keys) before running lint-staged
+if git diff --cached --name-only | grep -vE '(^|/)\.env\.(example|sample|template)$' | grep -qE '(^|/)(\.env(\..+)?|\.dev\.vars|.*\.(pem|key|pfx))$'; then
+  echo "BLOCKED: Attempting to commit a secret file (.env / .dev.vars / private key)."
+  exit 1
+fi
 npx lint-staged
