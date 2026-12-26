@@ -211,7 +211,7 @@ Single role (flat); every authenticated user has identical capabilities. No admi
 12. **Full WCAG-AA compliance.** Basic keyboard navigation and contrast in MVP; formal AA conformance audit is a post-MVP effort with separate testing pass.
 13. **GDPR cookie banner / consent flow.** No third-party tracking, no analytics, no marketing tags in MVP. Authentication state and per-device functional preferences are technically consent-required under strict EU interpretation but practically excepted under "strictly necessary" — re-evaluate if analytics enter post-MVP.
 14. **Real-time multi-user sync, multi-region SLA, sub-100ms latency floor.** All cost-multipliers irrelevant at single-user scale. Re-evaluate only if usage profile changes.
-15. **Internationalization (full i18n with locale switching).** MVP ships with PL + EN keywords mixed in catalog text and UI. Full per-locale translation infrastructure is post-MVP if user base widens beyond Polish-speaking devs.
+15. **Internationalization (full i18n with locale switching).** MVP shipped with PL + EN keywords mixed in catalog text and UI. **Lifted post-MVP by `context/changes/i18n-pl-en/`** (full PL + EN bilingual support with server-resolved locale detection, `LanguageSwitcher`, and `public.exercise_translation`).
 
 ## Open Questions
 

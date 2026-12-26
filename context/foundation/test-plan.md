@@ -68,6 +68,8 @@ Test-type vocabulary:
 | R-13 | DELETE on a `break_session` returns success but the row remains in DB (silent data-integrity bug).                                                                                                                                       | `session-history-crud` change                          | Low                                               | Integration (DELETE then GET, expect 404)                                                                                                                          | TBD                                                | 4     |
 
 | R-14 | Unauthenticated visitor opens landing page (/) but hero content or CTA links fail to render, blocking entry into the auth/product flow | landing-page-e2e-test | Med | E2E | TBD | 1 |
+| R-15 | Auto-detected English visitor (`Accept-Language: en-US`) lands in Polish or encounters Polish strings/exercises during full US-01 Pomodoro cycle (`tests/e2e/i18n.spec.ts`). | `i18n-pl-en` change | High | E2E | Playwright (`tests/e2e/i18n.spec.ts`) | 1 |
+| R-16 | PL/EN Topbar switcher or `?lang=en` shared link override fails to persist across auth redirects (`PROTECTED_ROUTES`) or fails to adapt quick-pick labels in Break History (`tests/e2e/i18n.spec.ts`). | `i18n-pl-en` change | Med | E2E | Playwright (`tests/e2e/i18n.spec.ts`) | 2 |
 
 ## Minimum-viable test set for certification
 
@@ -101,3 +103,4 @@ When the stack is selected, this section is replaced by a real `## Tooling` bloc
 ### History
 
 - `2026-06-08` — initial draft (13 risks). No tests implemented yet — see `## Test-stack decision (deferred)`.
+- `2026-12-26` — added `R-15` and `R-16` for bilingual PL/EN support (`context/changes/i18n-pl-en/`, `tests/e2e/i18n.spec.ts`).
