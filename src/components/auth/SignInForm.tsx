@@ -5,6 +5,7 @@ import { PasswordToggle } from "@/components/auth/PasswordToggle";
 import { SubmitButton } from "@/components/auth/SubmitButton";
 import { ServerError } from "@/components/auth/ServerError";
 import { translateAuthError } from "@/lib/auth-errors";
+import { getTranslations } from "@/lib/i18n";
 import type { Locale } from "@/types";
 
 interface Props {
@@ -12,14 +13,14 @@ interface Props {
   locale?: Locale;
 }
 
-export default function SignInForm({ serverError }: Props) {
+export default function SignInForm({ serverError, locale = "pl" }: Props) {
+  const t = getTranslations(locale);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [errors, setErrors] = useState<{ email?: string; password?: string }>({});
 
   function validate(formData?: FormData) {
-    const next: typeof errors = {};
     const emailEntry = formData?.get("email");
     const rawEmail = typeof emailEntry === "string" ? emailEntry : "";
     const passwordEntry = formData?.get("password");
@@ -27,14 +28,17 @@ export default function SignInForm({ serverError }: Props) {
     const targetEmail = rawEmail.trim() || email.trim();
     const targetPassword = rawPassword || password;
 
-    if (!targetEmail) {
-      next.email = "Adres e-mail jest wymagany";
-    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(targetEmail)) {
-      next.email = "Wprowadź poprawny adres e-mail";
-    }
-    if (!targetPassword) {
-      next.password = "Hasło jest wymagane";
-    }
+    const emailError = !targetEmail
+      ? t.auth.validation.emailRequired
+      : !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(targetEmail)
+        ? t.auth.validation.emailInvalid
+        : undefined;
+    const passwordError = !targetPassword ? t.auth.validation.passwordRequired : undefined;
+
+    const next: typeof errors = {
+      ...(emailError ? { email: emailError } : {}),
+      ...(passwordError ? { password: passwordError } : {}),
+    };
     setErrors(next);
     return Object.keys(next).length === 0;
   }
@@ -63,32 +67,34 @@ export default function SignInForm({ serverError }: Props) {
       <FormField
         id="email"
         type="email"
-        label="E-mail"
+        label={t.auth.fields.emailLabel}
         value={email}
         onChange={(v) => {
           setEmail(v);
           clearError("email");
         }}
-        placeholder="ty@przyklad.pl"
+        placeholder={t.auth.fields.emailPlaceholder}
         error={errors.email}
         icon={<Mail className="size-4" />}
       />
 
       <FormField
         id="password"
-        label="Hasło"
+        label={t.auth.fields.passwordLabel}
         type={showPassword ? "text" : "password"}
         value={password}
         onChange={(v) => {
           setPassword(v);
           clearError("password");
         }}
-        placeholder="Twoje hasło"
+        placeholder={t.auth.fields.passwordPlaceholderSignIn}
         error={errors.password}
         icon={<Lock className="size-4" />}
         endContent={
           <PasswordToggle
             visible={showPassword}
+            showLabel={t.auth.fields.showPasswordAriaLabel}
+            hideLabel={t.auth.fields.hidePasswordAriaLabel}
             onToggle={() => {
               setShowPassword(!showPassword);
             }}
@@ -96,10 +102,10 @@ export default function SignInForm({ serverError }: Props) {
         }
       />
 
-      <ServerError message={translateAuthError(serverError)} />
+      <ServerError message={translateAuthError(serverError, locale)} />
 
-      <SubmitButton pendingText="Logowanie..." icon={<LogIn className="size-4" />}>
-        Zaloguj się
+      <SubmitButton pendingText={t.auth.signIn.pendingText} icon={<LogIn className="size-4" />}>
+        {t.auth.signIn.submitButton}
       </SubmitButton>
     </form>
   );

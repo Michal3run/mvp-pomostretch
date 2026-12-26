@@ -1,17 +1,18 @@
 import { useState, useEffect, useCallback, useRef } from "react";
-import type { Exercise, BreakInputCookie } from "@/types";
+import type { Exercise, BreakInputCookie, Locale } from "@/types";
 import { saveLastSessionIds, getLastSessionIds } from "@/lib/session-storage";
 import { getStoredExerciseState, saveStoredExerciseState, clearStoredExerciseState } from "@/lib/exercise-storage";
 import { saveStoredTimer } from "@/lib/timer-storage";
 import { selectExercises } from "@/lib/rule-engine";
-import { FALLBACK_EXERCISE_CATALOG } from "@/lib/exercise-catalog";
+import { getFallbackExerciseCatalog } from "@/lib/exercise-catalog";
 
 export interface UseExerciseSequenceProps {
   breakInput: BreakInputCookie;
   catalog: Exercise[];
+  locale: Locale;
 }
 
-export function useExerciseSequence({ breakInput, catalog }: UseExerciseSequenceProps) {
+export function useExerciseSequence({ breakInput, catalog, locale }: UseExerciseSequenceProps) {
   const [exercises, setExercises] = useState<Exercise[]>([]);
   const [currentIndex, setCurrentIndex] = useState<number>(0);
   const [status, setStatus] = useState<"active" | "completed" | "idle_break">("active");
@@ -29,7 +30,7 @@ export function useExerciseSequence({ breakInput, catalog }: UseExerciseSequence
   useEffect(() => {
     /* eslint-disable react-hooks/set-state-in-effect */
     const storedState = getStoredExerciseState();
-    const activeCatalog = catalog.length > 0 ? catalog : FALLBACK_EXERCISE_CATALOG;
+    const activeCatalog = catalog.length > 0 ? catalog : getFallbackExerciseCatalog(locale);
     if (storedState && storedState.exerciseIds.length > 0) {
       // Restore in-progress session from localStorage (page reload mid-routine)
       const restored = storedState.exerciseIds
@@ -70,7 +71,7 @@ export function useExerciseSequence({ breakInput, catalog }: UseExerciseSequence
     }
     setIsMounted(true);
     /* eslint-enable react-hooks/set-state-in-effect */
-  }, [breakInput, catalog]);
+  }, [breakInput, catalog, locale]);
 
   // Save state to localStorage on change
   useEffect(() => {
@@ -100,7 +101,7 @@ export function useExerciseSequence({ breakInput, catalog }: UseExerciseSequence
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           input_kind: breakInput.kind,
-          input_value: breakInput.value || "Przerwa",
+          input_value: breakInput.value || "general",
           derived_tags: breakInput.tags.length > 0 ? breakInput.tags : ["general"],
           selected_exercise_ids: ids,
           completed_count: finalCompleted,

@@ -1,5 +1,7 @@
 import { useState, useEffect, useCallback } from "react";
 import { getStoredTimer, saveStoredTimer, clearStoredTimer } from "@/lib/timer-storage";
+import { getTranslations } from "@/lib/i18n";
+import { formatDuration } from "@/lib/time-utils";
 import type { Locale, TimerState } from "@/types";
 import { Play, FastForward, Plus, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -11,7 +13,8 @@ interface PomodoroTimerProps {
   locale?: Locale;
 }
 
-export default function PomodoroTimer(_props: PomodoroTimerProps) {
+export default function PomodoroTimer({ locale = "pl" }: PomodoroTimerProps) {
+  const t = getTranslations(locale);
   const [timerState, setTimerState] = useState<TimerState | null>(null);
   const [status, setStatus] = useState<"idle" | "active" | "expired_card">("idle");
   const [remainingMs, setRemainingMs] = useState(DEFAULT_DURATION);
@@ -49,7 +52,7 @@ export default function PomodoroTimer(_props: PomodoroTimerProps) {
         /* ignore */
       });
       // eslint-disable-next-line react-compiler/react-compiler
-      window.document.title = "(00:00) Przerwa!";
+      window.document.title = t.timer.expiredDocumentTitle;
 
       if (Math.abs(remaining) <= AUTO_NAVIGATE_GRACE_PERIOD) {
         window.location.assign("/break-input");
@@ -60,12 +63,9 @@ export default function PomodoroTimer(_props: PomodoroTimerProps) {
     } else {
       setRemainingMs(remaining);
       // Optional: update title with remaining time
-      const m = Math.floor(Math.ceil(remaining / 1000) / 60);
-      const s = Math.ceil(remaining / 1000) % 60;
-
-      window.document.title = `(${m.toString().padStart(2, "0")}:${s.toString().padStart(2, "0")}) PomoStretch`;
+      window.document.title = `(${formatDuration(Math.ceil(remaining / 1000))}) ${t.common.defaultTitle}`;
     }
-  }, [timerState, status]);
+  }, [timerState, status, t.timer.expiredDocumentTitle, t.common.defaultTitle]);
 
   useEffect(() => {
     if (status !== "active") return;
@@ -120,7 +120,7 @@ export default function PomodoroTimer(_props: PomodoroTimerProps) {
   const manualEnd = () => {
     clearStoredTimer();
 
-    window.document.title = "PomoStretch";
+    window.document.title = t.common.defaultTitle;
     window.location.assign("/break-input");
   };
 
@@ -130,14 +130,7 @@ export default function PomodoroTimer(_props: PomodoroTimerProps) {
     setStatus("idle");
     setRemainingMs(DEFAULT_DURATION);
 
-    window.document.title = "PomoStretch";
-  };
-
-  const formatTime = (ms: number) => {
-    const totalSeconds = Math.ceil(ms / 1000);
-    const m = Math.floor(totalSeconds / 60);
-    const s = totalSeconds % 60;
-    return `${m.toString().padStart(2, "0")}:${s.toString().padStart(2, "0")}`;
+    window.document.title = t.common.defaultTitle;
   };
 
   if (!isMounted) {
@@ -148,13 +141,13 @@ export default function PomodoroTimer(_props: PomodoroTimerProps) {
     <div className="mx-auto flex w-full max-w-md flex-col gap-4">
       {showWarningBanner && (
         <div className="bg-destructive/15 text-destructive border-destructive/20 flex items-center justify-between rounded-md border p-3 text-sm">
-          <span>Uwaga: Czas nie przetrwa odświeżenia strony (brak zapisu do storage).</span>
+          <span>{t.timer.storageWarning}</span>
           <button
             onClick={() => {
               setShowWarningBanner(false);
             }}
             className="hover:bg-destructive/10 rounded-full p-1"
-            aria-label="Zamknij"
+            aria-label={t.common.close}
           >
             <X size={16} />
           </button>
@@ -163,33 +156,35 @@ export default function PomodoroTimer(_props: PomodoroTimerProps) {
 
       {status === "idle" && (
         <div className="dark flex flex-col items-center gap-6 rounded-2xl border border-white/10 bg-white/10 p-8 text-white shadow-xl backdrop-blur-xl">
-          <h2 className="text-2xl font-bold">Gotowy na sesję?</h2>
+          <h2 className="text-2xl font-bold">{t.timer.idleHeading}</h2>
           <div className="font-mono text-5xl opacity-50">25:00</div>
           <Button onClick={startTimer} size="lg" className="w-full gap-2 text-lg">
             <Play size={20} />
-            Rozpocznij nową sesję
+            {t.timer.startSession}
           </Button>
         </div>
       )}
 
       {status === "active" && (
         <div className="dark flex flex-col items-center gap-8 rounded-2xl border border-white/10 bg-white/10 p-8 text-white shadow-xl backdrop-blur-xl">
-          <h2 className="text-muted-foreground text-xl font-medium">Czas skupienia</h2>
-          <div className="font-mono text-7xl font-bold tracking-tighter tabular-nums">{formatTime(remainingMs)}</div>
+          <h2 className="text-muted-foreground text-xl font-medium">{t.timer.focusHeading}</h2>
+          <div className="font-mono text-7xl font-bold tracking-tighter tabular-nums">
+            {formatDuration(Math.ceil(remainingMs / 1000))}
+          </div>
 
           <div className="flex w-full gap-4">
             <Button onClick={extendTimer} variant="secondary" size="lg" className="flex-1 gap-2">
               <Plus size={18} />
-              +5 min
+              {t.timer.extendFiveMin}
             </Button>
-            <Button onClick={manualEnd} size="lg" className="flex-1 gap-2" aria-label="Zakończ i przejdź do przerwy">
+            <Button onClick={manualEnd} size="lg" className="flex-1 gap-2" aria-label={t.timer.toBreakAriaLabel}>
               <FastForward size={18} fill="currentColor" />
-              Do przerwy
+              {t.timer.toBreakButton}
             </Button>
           </div>
           <Button
             onClick={() => {
-              if (window.confirm("Czy na pewno chcesz porzucić tę sesję bez zapisywania?")) {
+              if (window.confirm(t.timer.abandonConfirm)) {
                 skipAndStartNew();
               }
             }}
@@ -197,22 +192,22 @@ export default function PomodoroTimer(_props: PomodoroTimerProps) {
             size="sm"
             className="mt-4 text-xs opacity-50 hover:opacity-100"
           >
-            Porzuć sesję
+            {t.timer.abandonButton}
           </Button>
         </div>
       )}
 
       {status === "expired_card" && (
         <div className="dark flex flex-col items-center gap-6 rounded-2xl border border-white/10 bg-white/10 p-8 text-white shadow-xl backdrop-blur-xl">
-          <h2 className="text-center text-2xl font-bold">Sesja zakończona</h2>
-          <p className="text-muted-foreground text-center">Twój czas skupienia dobiegł końca w tle. Czas na przerwę!</p>
+          <h2 className="text-center text-2xl font-bold">{t.timer.expiredHeading}</h2>
+          <p className="text-muted-foreground text-center">{t.timer.expiredDescription}</p>
 
           <div className="flex w-full flex-col gap-3">
             <Button onClick={manualEnd} size="lg" className="w-full">
-              Rozpocznij przerwę teraz
+              {t.timer.startBreakNow}
             </Button>
             <Button onClick={skipAndStartNew} variant="outline" size="lg" className="w-full">
-              Pomiń i zacznij nową sesję
+              {t.timer.skipAndStartNew}
             </Button>
           </div>
         </div>

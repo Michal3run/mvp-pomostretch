@@ -708,9 +708,9 @@ Register new i18n risks (`R-15`, `R-16`) in `test-plan.md`, update PRD Non-Goal 
 
 #### Automated
 
-- [ ] 5.1 Linting and strict TypeScript checks pass (`npm run lint`)
-- [ ] 5.2 All unit tests pass (`npm run test`)
-- [ ] 5.3 Astro build succeeds (`npm run build`)
+- [x] 5.1 Linting and strict TypeScript checks pass (`npm run lint`)
+- [x] 5.2 All unit tests pass (`npm run test`)
+- [x] 5.3 Astro build succeeds (`npm run build`)
 - [ ] 5.6 Pinned Polish E2E specs and RLS spec still pass (`npm run test:e2e`)
 
 #### Manual

@@ -5,6 +5,7 @@ import { Card, CardHeader, CardTitle, CardContent, CardFooter } from "@/componen
 import { Check, SkipForward, AlertTriangle } from "lucide-react";
 import { useExerciseSequence } from "@/components/hooks/useExerciseSequence";
 import { SequenceCompletedCard } from "@/components/SequenceCompletedCard";
+import { getTranslations } from "@/lib/i18n";
 import { formatDuration } from "@/lib/time-utils";
 
 interface ExerciseSequenceProps {
@@ -13,7 +14,8 @@ interface ExerciseSequenceProps {
   locale?: Locale;
 }
 
-export default function ExerciseSequence({ breakInput, catalog }: ExerciseSequenceProps) {
+export default function ExerciseSequence({ breakInput, catalog, locale = "pl" }: ExerciseSequenceProps) {
+  const t = getTranslations(locale);
   const {
     exercises,
     currentIndex,
@@ -30,7 +32,7 @@ export default function ExerciseSequence({ breakInput, catalog }: ExerciseSequen
     handleCancelIdleBreak,
     handleResumeWork,
     handleReturnIdle,
-  } = useExerciseSequence({ breakInput, catalog });
+  } = useExerciseSequence({ breakInput, catalog, locale });
 
   const [imageLoaded, setImageLoaded] = useState(false);
   const [prevIndex, setPrevIndex] = useState(currentIndex);
@@ -43,7 +45,7 @@ export default function ExerciseSequence({ breakInput, catalog }: ExerciseSequen
     return (
       <Card className="mx-auto w-full max-w-md border-white/10 bg-white/5 text-white backdrop-blur-xl">
         <CardContent className="pt-6 text-center">
-          <p className="text-purple-200">Ładowanie...</p>
+          <p className="text-purple-200">{t.common.loading}</p>
         </CardContent>
       </Card>
     );
@@ -52,6 +54,7 @@ export default function ExerciseSequence({ breakInput, catalog }: ExerciseSequen
   if (status === "completed") {
     return (
       <SequenceCompletedCard
+        locale={locale}
         completedCount={completedCount}
         skippedCount={skippedCount}
         idleEndTime={idleEndTime}
@@ -69,7 +72,7 @@ export default function ExerciseSequence({ breakInput, catalog }: ExerciseSequen
       <CardHeader className="flex flex-row items-center justify-between pb-2">
         <div>
           <span className="text-xs font-semibold tracking-wider text-purple-300/70 uppercase">
-            Ćwiczenie {currentIndex + 1} z {exercises.length}
+            {t.exerciseSequence.counterLabel} {currentIndex + 1} {t.exerciseSequence.counterOf} {exercises.length}
           </span>
           <CardTitle className="mt-1 text-xl font-bold text-white">{currentExercise.name}</CardTitle>
         </div>
@@ -83,7 +86,7 @@ export default function ExerciseSequence({ breakInput, catalog }: ExerciseSequen
           <div className="relative flex h-48 w-full items-center justify-center overflow-hidden rounded-xl border border-white/10 bg-black/30 p-2">
             {!imageLoaded && (
               <div className="absolute inset-0 flex animate-pulse items-center justify-center bg-purple-950/40 text-xs text-purple-300/60">
-                Ładowanie ilustracji...
+                {t.exerciseSequence.loadingIllustration}
               </div>
             )}
             <img
@@ -100,7 +103,7 @@ export default function ExerciseSequence({ breakInput, catalog }: ExerciseSequen
         ) : (
           <div className="flex h-36 w-full items-center justify-center rounded-xl border border-dashed border-purple-400/20 bg-purple-950/20 p-4 text-center">
             <AlertTriangle className="mr-2 h-5 w-5 text-purple-300/60" />
-            <span className="text-xs text-purple-300/60">Brak ilustracji dla tego ćwiczenia</span>
+            <span className="text-xs text-purple-300/60">{t.exerciseSequence.noIllustration}</span>
           </div>
         )}
 
@@ -114,7 +117,7 @@ export default function ExerciseSequence({ breakInput, catalog }: ExerciseSequen
           }}
           className="flex-1 bg-emerald-600 font-semibold text-white hover:bg-emerald-500"
         >
-          <Check className="mr-2 h-4 w-4" /> Zrobione
+          <Check className="mr-2 h-4 w-4" /> {t.exerciseSequence.doneButton}
         </Button>
 
         <Button
@@ -124,7 +127,7 @@ export default function ExerciseSequence({ breakInput, catalog }: ExerciseSequen
           }}
           className="flex-1 border-white/20 bg-white/5 text-purple-200 hover:bg-white/10 hover:text-white"
         >
-          <SkipForward className="mr-2 h-4 w-4" /> Pomiń
+          <SkipForward className="mr-2 h-4 w-4" /> {t.exerciseSequence.skipButton}
         </Button>
       </CardFooter>
     </Card>
