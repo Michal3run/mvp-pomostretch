@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import type { Locale } from "@/types";
 
 export interface BreakSessionItem {
   id: string;
@@ -16,6 +17,7 @@ export interface BreakSessionItem {
 
 interface HistoryListProps {
   initialSessions: BreakSessionItem[];
+  locale?: Locale;
 }
 
 export default function HistoryList({ initialSessions }: HistoryListProps) {

@@ -1,17 +1,21 @@
 ---
 import "../styles/global.css";
 import Banner from "@/components/Banner.astro";
-import { missingConfigs } from "@/lib/config-status";
+import { getMissingConfigs } from "@/lib/config-status";
+import { getTranslations } from "@/lib/i18n";
 
 interface Props {
   title?: string;
 }
 
-const { title = "10x Astro Starter" } = Astro.props;
+const locale = Astro.locals.locale;
+const t = getTranslations(locale);
+const missingConfigs = getMissingConfigs(locale);
+const { title = t.common.defaultTitle } = Astro.props;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={locale}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
@@ -22,12 +26,12 @@ const { title = "10x Astro Starter" } = Astro.props;
     {
       missingConfigs.map((cfg) => (
         <Banner variant="error">
-          <strong>Uwaga:</strong> {cfg.message}
+          <strong>{t.common.warningPrefix}</strong> {cfg.message}
           {cfg.docsUrl && (
             <>
               {" "}
               <a href={cfg.docsUrl} target="_blank" rel="noopener noreferrer">
-                {cfg.docsLabel ?? "Dokumentacja"}
+                {cfg.docsLabel ?? t.common.documentationFallback}
               </a>
               .
             </>

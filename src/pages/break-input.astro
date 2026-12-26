@@ -1,28 +1,45 @@
 ---
 import Layout from "@/layouts/Layout.astro";
+import LanguageSwitcher from "@/components/LanguageSwitcher.astro";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { getTranslations } from "@/lib/i18n";
+import type { QuickPickKey } from "@/types";
 
 export const prerender = false;
+
+const locale = Astro.locals.locale;
+const t = getTranslations(locale);
 
 const url = new URL(Astro.request.url);
 const errorParam = url.searchParams.get("error");
 const errorMessage = errorParam
   ? errorParam === "empty_input"
-    ? getTranslations(Astro.locals.locale).breakInput.errors.emptyInput
-    : getTranslations(Astro.locals.locale).breakInput.errors.generic
+    ? t.breakInput.errors.emptyInput
+    : t.breakInput.errors.generic
   : null;
+
+const quickPickOptions: { key: QuickPickKey; emoji: string }[] = [
+  { key: "eyes", emoji: "👁️" },
+  { key: "neck", emoji: "💆" },
+  { key: "lower_back", emoji: "🧘" },
+  { key: "glutes_hips", emoji: "🚶" },
+  { key: "wrists_hands", emoji: "🖐️" },
+  { key: "random", emoji: "🎲" },
+];
 ---
 
-<Layout title="Przerwa | PomoStretch">
+<Layout title={t.breakInput.pageTitle}>
   <div class="bg-cosmic flex min-h-screen flex-col items-center justify-center p-4">
+    <div class="mb-3 flex w-full max-w-lg justify-end">
+      <LanguageSwitcher />
+    </div>
     <div
       class="w-full max-w-lg space-y-8 rounded-2xl border border-white/10 bg-white/10 p-8 text-white shadow-2xl backdrop-blur-xl"
     >
       <div class="text-center">
-        <h1 class="text-3xl font-bold tracking-tight">Czas na przerwę!</h1>
-        <p class="mt-4 text-white/70">Wybierz na czym chcesz się skupić lub wpisz własne potrzeby.</p>
+        <h1 class="text-3xl font-bold tracking-tight">{t.breakInput.heading}</h1>
+        <p class="mt-4 text-white/70">{t.breakInput.subtitle}</p>
       </div>
 
       {
@@ -33,89 +50,45 @@ const errorMessage = errorParam
 
       <form method="POST" action="/api/break-input" class="space-y-6">
         <div class="grid grid-cols-2 gap-3 sm:grid-cols-3">
-          <Button
-            type="submit"
-            name="quickPick"
-            value="Oczy i wzrok"
-            variant="outline"
-            className="flex h-24 flex-col items-center justify-center gap-2 border-white/20 bg-white/5 px-2 text-center text-sm hover:bg-white/20 hover:text-white focus-visible:ring-2 focus-visible:ring-white/50"
-          >
-            <span class="text-2xl" aria-hidden="true">👁️</span>
-            <span>Oczy i wzrok</span>
-          </Button>
-          <Button
-            type="submit"
-            name="quickPick"
-            value="Kark i szyja"
-            variant="outline"
-            className="flex h-24 flex-col items-center justify-center gap-2 border-white/20 bg-white/5 px-2 text-center text-sm hover:bg-white/20 hover:text-white focus-visible:ring-2 focus-visible:ring-white/50"
-          >
-            <span class="text-2xl" aria-hidden="true">💆</span>
-            <span>Kark i szyja</span>
-          </Button>
-          <Button
-            type="submit"
-            name="quickPick"
-            value="Lędźwie i plecy"
-            variant="outline"
-            className="flex h-24 flex-col items-center justify-center gap-2 border-white/20 bg-white/5 px-2 text-center text-sm hover:bg-white/20 hover:text-white focus-visible:ring-2 focus-visible:ring-white/50"
-          >
-            <span class="text-2xl" aria-hidden="true">🧘</span>
-            <span>Lędźwie i plecy</span>
-          </Button>
-          <Button
-            type="submit"
-            name="quickPick"
-            value="Pośladki i biodra"
-            variant="outline"
-            className="flex h-24 flex-col items-center justify-center gap-2 border-white/20 bg-white/5 px-2 text-center text-sm hover:bg-white/20 hover:text-white focus-visible:ring-2 focus-visible:ring-white/50"
-          >
-            <span class="text-2xl" aria-hidden="true">🚶</span>
-            <span>Pośladki i biodra</span>
-          </Button>
-          <Button
-            type="submit"
-            name="quickPick"
-            value="Dłonie i nadgarstki"
-            variant="outline"
-            className="flex h-24 flex-col items-center justify-center gap-2 border-white/20 bg-white/5 px-2 text-center text-sm hover:bg-white/20 hover:text-white focus-visible:ring-2 focus-visible:ring-white/50"
-          >
-            <span class="text-2xl" aria-hidden="true">🖐️</span>
-            <span>Dłonie i nadgarstki</span>
-          </Button>
-          <Button
-            type="submit"
-            name="quickPick"
-            value="Zaskocz mnie"
-            variant="outline"
-            className="flex h-24 flex-col items-center justify-center gap-2 border-white/20 bg-white/5 px-2 text-center text-sm hover:bg-white/20 hover:text-white focus-visible:ring-2 focus-visible:ring-white/50"
-          >
-            <span class="text-2xl" aria-hidden="true">🎲</span>
-            <span>Zaskocz mnie</span>
-          </Button>
+          {
+            quickPickOptions.map((option) => (
+              <Button
+                type="submit"
+                name="quickPick"
+                value={option.key}
+                variant="outline"
+                className="flex h-24 flex-col items-center justify-center gap-2 border-white/20 bg-white/5 px-2 text-center text-sm hover:bg-white/20 hover:text-white focus-visible:ring-2 focus-visible:ring-white/50"
+              >
+                <span class="text-2xl" aria-hidden="true">
+                  {option.emoji}
+                </span>
+                <span>{t.quickPicks[option.key]}</span>
+              </Button>
+            ))
+          }
         </div>
 
         <div class="relative flex items-center py-2">
           <div class="flex-grow border-t border-white/20"></div>
-          <span class="mx-4 flex-shrink-0 text-sm text-white/50">LUB</span>
+          <span class="mx-4 flex-shrink-0 text-sm text-white/50">{t.breakInput.dividerOr}</span>
           <div class="flex-grow border-t border-white/20"></div>
         </div>
 
         <div class="space-y-4">
           <Textarea
             name="freeText"
-            placeholder="Opisz jak się czujesz, np. 'bolą mnie plecy od siedzenia'"
+            placeholder={t.breakInput.freeTextPlaceholder}
             className="min-h-[100px] resize-none border-white/20 bg-white/5 text-white placeholder:text-white/50"
           />
           <Button type="submit" className="h-12 w-full bg-white text-lg text-black hover:bg-white/90"
-            >Wygeneruj zestaw</Button
+            >{t.breakInput.submitButton}</Button
           >
         </div>
       </form>
 
       <div class="pt-4 text-center">
         <a href="/dashboard" class="text-sm text-white/50 underline transition-colors hover:text-white"
-          >Pomiń przerwę i wróć do ekranu głównego</a
+          >{t.breakInput.skipLink}</a
         >
       </div>
     </div>

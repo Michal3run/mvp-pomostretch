@@ -1,5 +1,5 @@
 import { useState } from "react";
-import type { Exercise, BreakInputCookie } from "@/types";
+import type { Exercise, BreakInputCookie, Locale } from "@/types";
 import { Button } from "@/components/ui/button";
 import { Card, CardHeader, CardTitle, CardContent, CardFooter } from "@/components/ui/card";
 import { Check, SkipForward, AlertTriangle } from "lucide-react";
@@ -10,6 +10,7 @@ import { formatDuration } from "@/lib/time-utils";
 interface ExerciseSequenceProps {
   breakInput: BreakInputCookie;
   catalog: Exercise[];
+  locale?: Locale;
 }
 
 export default function ExerciseSequence({ breakInput, catalog }: ExerciseSequenceProps) {

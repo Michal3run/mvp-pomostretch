@@ -26,7 +26,7 @@ async function createAuthenticatedContext(
 
   // --- Signup via real browser form ---
   await page.goto("/auth/signup");
-  await expect(page.locator("form")).toBeVisible();
+  await expect(page.locator('form[action="/api/auth/signup"]')).toBeVisible();
   await page.getByLabel(/e-?mail/i).fill(email);
   await page.getByLabel(/^hasło$|^password$/i).fill(password);
   await page.getByLabel(/potwierdź hasło|^confirm password$/i).fill(password);
@@ -45,7 +45,7 @@ async function createAuthenticatedContext(
   if (!page.url().includes("/dashboard")) {
     await expect(async () => {
       await page.goto("/auth/signin");
-      await expect(page.locator("form")).toBeVisible();
+      await expect(page.locator('form[action="/api/auth/signin"]')).toBeVisible();
 
       await page.getByLabel(/e-?mail/i).fill(email);
       await page.getByLabel(/^hasło$|^password$/i).fill(password);

@@ -1,13 +1,17 @@
 import { useState, useEffect, useCallback } from "react";
 import { getStoredTimer, saveStoredTimer, clearStoredTimer } from "@/lib/timer-storage";
-import type { TimerState } from "@/types";
+import type { Locale, TimerState } from "@/types";
 import { Play, FastForward, Plus, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const DEFAULT_DURATION = 25 * 60 * 1000; // 25 minutes
 const AUTO_NAVIGATE_GRACE_PERIOD = 60 * 1000; // 60 seconds
 
-export default function PomodoroTimer() {
+interface PomodoroTimerProps {
+  locale?: Locale;
+}
+
+export default function PomodoroTimer(_props: PomodoroTimerProps) {
   const [timerState, setTimerState] = useState<TimerState | null>(null);
   const [status, setStatus] = useState<"idle" | "active" | "expired_card">("idle");
   const [remainingMs, setRemainingMs] = useState(DEFAULT_DURATION);

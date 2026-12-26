@@ -5,9 +5,11 @@ import { PasswordToggle } from "@/components/auth/PasswordToggle";
 import { SubmitButton } from "@/components/auth/SubmitButton";
 import { ServerError } from "@/components/auth/ServerError";
 import { translateAuthError } from "@/lib/auth-errors";
+import type { Locale } from "@/types";
 
 interface Props {
   serverError?: string | null;
+  locale?: Locale;
 }
 
 export default function SignInForm({ serverError }: Props) {

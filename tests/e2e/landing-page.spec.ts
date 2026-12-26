@@ -27,6 +27,6 @@ test.describe("Landing Page (Unauthenticated)", () => {
     await expect(page).toHaveURL(/\/auth\/signup/);
 
     // Assert signup form is visible
-    await expect(page.locator("form")).toBeVisible();
+    await expect(page.locator('form[action="/api/auth/signup"]')).toBeVisible();
   });
 });

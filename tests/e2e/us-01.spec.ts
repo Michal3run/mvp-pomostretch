@@ -15,7 +15,7 @@ test.describe("US-01: Happy Path Pomodoro cycle", () => {
     const testPassword = "testpassword123";
 
     await page.goto("/auth/signup");
-    await expect(page.locator("form")).toBeVisible();
+    await expect(page.locator('form[action="/api/auth/signup"]')).toBeVisible();
 
     await page.getByLabel(/e-?mail/i).fill(testEmail);
     await page.getByLabel(/^hasło$|^password$/i).fill(testPassword);
@@ -34,7 +34,7 @@ test.describe("US-01: Happy Path Pomodoro cycle", () => {
     if (!page.url().includes("/dashboard")) {
       await expect(async () => {
         await page.goto("/auth/signin");
-        await expect(page.locator("form")).toBeVisible();
+        await expect(page.locator('form[action="/api/auth/signin"]')).toBeVisible();
 
         await page.getByLabel(/e-?mail/i).fill(testEmail);
         await page.getByLabel(/^hasło$|^password$/i).fill(testPassword);

@@ -12,7 +12,7 @@ test.describe("Break Input Form", () => {
     const testPassword = "testpassword123";
 
     await page.goto("/auth/signup");
-    await expect(page.locator("form")).toBeVisible();
+    await expect(page.locator('form[action="/api/auth/signup"]')).toBeVisible();
     await page.getByLabel(/e-?mail/i).fill(testEmail);
     await page.getByLabel(/^hasło$|^password$/i).fill(testPassword);
     await page.getByLabel(/potwierdź hasło|^confirm password$/i).fill(testPassword);
@@ -29,7 +29,7 @@ test.describe("Break Input Form", () => {
     if (!page.url().includes("/dashboard")) {
       await expect(async () => {
         await page.goto("/auth/signin");
-        await expect(page.locator("form")).toBeVisible();
+        await expect(page.locator('form[action="/api/auth/signin"]')).toBeVisible();
 
         await page.getByLabel(/e-?mail/i).fill(testEmail);
         await page.getByLabel(/^hasło$|^password$/i).fill(testPassword);

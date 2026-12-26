@@ -8,8 +8,13 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
+import type { Locale } from "@/types";
 
-export default function InfoButton() {
+interface InfoButtonProps {
+  locale?: Locale;
+}
+
+export default function InfoButton(_props: InfoButtonProps) {
   return (
     <Dialog>
       <DialogTrigger asChild>

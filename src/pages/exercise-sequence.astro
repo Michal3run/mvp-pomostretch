@@ -2,6 +2,7 @@
 /* eslint-disable no-console */
 import Layout from "@/layouts/Layout.astro";
 import ExerciseSequence from "@/components/ExerciseSequence";
+import { getTranslations } from "@/lib/i18n";
 import type { Exercise, BreakInputCookie } from "@/types";
 
 export const prerender = false;
@@ -29,6 +30,7 @@ interface ExerciseWithTranslationRow extends Exercise {
 }
 
 const locale = Astro.locals.locale;
+const t = getTranslations(locale);
 const supabase = Astro.locals.supabase;
 let catalog: Exercise[] = [];
 
@@ -55,8 +57,8 @@ if (supabase) {
 }
 ---
 
-<Layout title="Zestaw ćwiczeń | PomoStretch">
+<Layout title={t.exerciseSequence.pageTitle}>
   <div class="bg-cosmic flex min-h-screen flex-col items-center justify-center p-4">
-    <ExerciseSequence client:load breakInput={breakInput} catalog={catalog} />
+    <ExerciseSequence client:load breakInput={breakInput} catalog={catalog} locale={locale} />
   </div>
 </Layout>

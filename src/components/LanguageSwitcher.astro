@@ -1,0 +1,49 @@
+---
+import { getTranslations } from "@/lib/i18n";
+import { cn } from "@/lib/utils";
+import type { Locale } from "@/types";
+
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+const locale = Astro.locals.locale;
+const t = getTranslations(locale);
+const redirectTo = `${Astro.url.pathname}${Astro.url.search}`;
+
+const options: { value: Locale; label: string; title: string }[] = [
+  { value: "pl", label: t.languageSwitcher.plLabel, title: t.languageSwitcher.plTitle },
+  { value: "en", label: t.languageSwitcher.enLabel, title: t.languageSwitcher.enTitle },
+];
+---
+
+<form method="POST" action="/api/locale" class:list={cn("inline-flex", className)}>
+  <input type="hidden" name="redirectTo" value={redirectTo} />
+  <div
+    role="group"
+    aria-label={t.languageSwitcher.groupLabel}
+    class="inline-flex items-center rounded-lg border border-white/15 bg-white/5 p-0.5 text-xs backdrop-blur-sm"
+  >
+    {
+      options.map((option) => {
+        const isActive = locale === option.value;
+        return (
+          <button
+            type="submit"
+            name="locale"
+            value={option.value}
+            title={option.title}
+            aria-current={isActive ? "true" : undefined}
+            class:list={cn(
+              "cursor-pointer rounded-md px-2 py-1 font-semibold transition-colors focus-visible:ring-2 focus-visible:ring-purple-400 focus-visible:outline-none",
+              isActive ? "bg-purple-600 text-white shadow-sm" : "text-purple-200/70 hover:bg-white/10 hover:text-white",
+            )}
+          >
+            {option.label}
+          </button>
+        );
+      })
+    }
+  </div>
+</form>

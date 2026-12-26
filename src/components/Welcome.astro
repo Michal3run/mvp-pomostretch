@@ -1,7 +1,9 @@
 ---
 import Topbar from "@/components/Topbar.astro";
+import { getTranslations } from "@/lib/i18n";
 
-const user = Astro.locals.user;
+const { user, locale } = Astro.locals;
+const t = getTranslations(locale);
 ---
 
 <div class="bg-cosmic relative flex min-h-screen w-full flex-col overflow-hidden">
@@ -35,36 +37,35 @@ const user = Astro.locals.user;
         class="mb-6 inline-flex items-center rounded-full border border-purple-500/30 bg-purple-500/10 px-4 py-1.5 text-sm font-medium text-purple-200"
       >
         <span class="mr-2 flex h-2 w-2 animate-pulse rounded-full bg-purple-400"></span>
-        Dla programistów i pracowników biurowych
+        {t.landing.badge}
       </div>
 
       <h1
         class="mb-6 bg-gradient-to-r from-blue-200 via-purple-200 to-pink-200 bg-clip-text text-5xl leading-tight font-bold text-transparent sm:text-6xl lg:text-7xl"
       >
-        Skup się na kodzie.<br />Rozciągaj tam, gdzie boli.
+        {t.landing.heroLine1}<br />{t.landing.heroLine2}
       </h1>
 
       <p class="mb-8 max-w-2xl text-lg leading-relaxed text-blue-100/70 sm:text-xl">
-        PomoStretch to inteligentna pętla produktywności. Połącz 25-minutowe cykle głębokiej pracy ze
-        spersonalizowanymi, 3-minutowymi przerwami na regenerację — dobranymi do Twojego bólu.
+        {t.landing.heroDescription}
       </p>
 
       <div class="mb-10 flex flex-wrap items-center justify-center gap-3">
         <span
           class="rounded-lg border border-white/10 bg-white/5 px-3 py-1.5 text-sm font-medium text-blue-200 backdrop-blur-sm"
-          >#kark</span
+          >{t.landing.heroChips.neck}</span
         >
         <span
           class="rounded-lg border border-white/10 bg-white/5 px-3 py-1.5 text-sm font-medium text-blue-200 backdrop-blur-sm"
-          >#oczy</span
+          >{t.landing.heroChips.eyes}</span
         >
         <span
           class="rounded-lg border border-white/10 bg-white/5 px-3 py-1.5 text-sm font-medium text-blue-200 backdrop-blur-sm"
-          >#barki</span
+          >{t.landing.heroChips.shoulders}</span
         >
         <span
           class="rounded-lg border border-white/10 bg-white/5 px-3 py-1.5 text-sm font-medium text-blue-200 backdrop-blur-sm"
-          >#lędźwie</span
+          >{t.landing.heroChips.lowerBack}</span
         >
       </div>
 
@@ -76,7 +77,7 @@ const user = Astro.locals.user;
                 href="/dashboard"
                 class="group inline-flex items-center justify-center rounded-lg bg-purple-600 px-8 py-3.5 text-base font-semibold text-white transition-all hover:bg-purple-500 hover:shadow-lg hover:shadow-purple-500/25"
               >
-                Przejdź do Dashboardu
+                {t.landing.ctaDashboard}
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
                   class="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1"
@@ -97,7 +98,7 @@ const user = Astro.locals.user;
                 href="/history"
                 class="inline-flex items-center justify-center rounded-lg border border-white/20 bg-white/5 px-8 py-3.5 text-base font-medium text-white backdrop-blur-sm transition-all hover:border-white/30 hover:bg-white/10"
               >
-                Twoja historia
+                {t.landing.ctaHistory}
               </a>
             </>
           ) : (
@@ -106,7 +107,7 @@ const user = Astro.locals.user;
                 href="/auth/signup"
                 class="group inline-flex items-center justify-center rounded-lg bg-purple-600 px-8 py-3.5 text-base font-semibold text-white transition-all hover:bg-purple-500 hover:shadow-lg hover:shadow-purple-500/25"
               >
-                Zacznij za darmo
+                {t.landing.ctaStartFree}
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
                   class="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1"
@@ -127,7 +128,7 @@ const user = Astro.locals.user;
                 href="/auth/signin"
                 class="inline-flex items-center justify-center rounded-lg border border-white/20 bg-white/5 px-8 py-3.5 text-base font-medium text-white backdrop-blur-sm transition-all hover:border-white/30 hover:bg-white/10"
               >
-                Zaloguj się
+                {t.landing.ctaSignIn}
               </a>
             </>
           )
@@ -138,9 +139,9 @@ const user = Astro.locals.user;
     <!-- Workflow Section -->
     <div class="mx-auto max-w-5xl px-4 py-16">
       <div class="mb-12 text-center">
-        <h2 class="mb-4 text-3xl font-bold text-white">Pętla PomoStretch</h2>
+        <h2 class="mb-4 text-3xl font-bold text-white">{t.landing.workflowTitle}</h2>
         <p class="mx-auto max-w-2xl text-blue-100/60">
-          Zaprojektowana, by utrzymywać flow i redukować fizyczne napięcie bez odchodzenia od biurka.
+          {t.landing.workflowSubtitle}
         </p>
       </div>
 
@@ -170,10 +171,9 @@ const user = Astro.locals.user;
               ><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg
             >
           </div>
-          <h3 class="mb-2 text-xl font-semibold text-white">Krok 1: 25 min Skupienia</h3>
+          <h3 class="mb-2 text-xl font-semibold text-white">{t.landing.step1Title}</h3>
           <p class="text-sm leading-relaxed text-blue-100/70">
-            Timer Pomodoro z ochroną sesji. Pracuj w głębokim skupieniu bez obaw, że odświeżenie strony przerwie Twój
-            cykl.
+            {t.landing.step1Desc}
           </p>
         </div>
 
@@ -195,9 +195,9 @@ const user = Astro.locals.user;
               stroke-linejoin="round"><path d="M2 12h4l3-9 5 18 3-9h5"></path></svg
             >
           </div>
-          <h3 class="mb-2 text-xl font-semibold text-white">Krok 2: 3s Diagnozy</h3>
+          <h3 class="mb-2 text-xl font-semibold text-white">{t.landing.step2Title}</h3>
           <p class="text-sm leading-relaxed text-blue-100/70">
-            Krótka przerwa. Szybki wybór miejsca dyskomfortu: kark, oczy, barki, plecy, lub po prostu odpoczynek.
+            {t.landing.step2Desc}
           </p>
         </div>
 
@@ -223,9 +223,9 @@ const user = Astro.locals.user;
               ></path></svg
             >
           </div>
-          <h3 class="mb-2 text-xl font-semibold text-white">Krok 3: Spersonalizowana Ulga</h3>
+          <h3 class="mb-2 text-xl font-semibold text-white">{t.landing.step3Title}</h3>
           <p class="text-sm leading-relaxed text-blue-100/70">
-            Ćwiczenia dopasowane do bólu, z systemem anty-powtórkowym. Koniec z monotonnymi rutynami.
+            {t.landing.step3Desc}
           </p>
         </div>
       </div>
@@ -234,7 +234,7 @@ const user = Astro.locals.user;
     <!-- Feature cards -->
     <div class="mx-auto max-w-5xl px-4 py-16">
       <div class="mb-12 text-center">
-        <h2 class="text-2xl font-bold text-white">Dlaczego PomoStretch?</h2>
+        <h2 class="text-2xl font-bold text-white">{t.landing.featuresTitle}</h2>
       </div>
       <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
         <div
@@ -252,10 +252,9 @@ const user = Astro.locals.user;
             stroke-linejoin="round"
             class="mb-4 text-purple-400"><path d="m12 14 4-4"></path><path d="M3.34 19a10 10 0 1 1 17.32 0"></path></svg
           >
-          <h3 class="mb-2 text-lg font-semibold text-white">Inteligentny Rule Engine</h3>
+          <h3 class="mb-2 text-lg font-semibold text-white">{t.landing.feature1Title}</h3>
           <p class="text-sm leading-relaxed text-blue-100/60">
-            Nasz algorytm precyzyjnie dobiera ćwiczenia na podstawie Twojego zgłoszonego dyskomfortu. Dba o to, by
-            rutyny były różnorodne, unikając tych samych ćwiczeń z rzędu.
+            {t.landing.feature1Desc}
           </p>
         </div>
 
@@ -276,10 +275,9 @@ const user = Astro.locals.user;
             ><rect width="18" height="18" x="3" y="3" rx="2" ry="2"></rect><path d="M3 9h18"></path><path d="M9 21V9"
             ></path></svg
           >
-          <h3 class="mb-2 text-lg font-semibold text-white">Ergonomia bez siłowni</h3>
+          <h3 class="mb-2 text-lg font-semibold text-white">{t.landing.feature2Title}</h3>
           <p class="text-sm leading-relaxed text-blue-100/60">
-            Wszystkie zestawy ćwiczeń są w 100% dostosowane do środowiska biurowego. Zrobisz je bez maty, bez sprzętu i
-            bez odchodzenia od biurka.
+            {t.landing.feature2Desc}
           </p>
         </div>
 
@@ -299,10 +297,9 @@ const user = Astro.locals.user;
             class="mb-4 text-purple-400"
             ><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"></path></svg
           >
-          <h3 class="mb-2 text-lg font-semibold text-white">Dziennik i Postępy</h3>
+          <h3 class="mb-2 text-lg font-semibold text-white">{t.landing.feature3Title}</h3>
           <p class="text-sm leading-relaxed text-blue-100/60">
-            Każda sesja jest zapisywana w Twojej prywatnej historii z możliwością dodawania notatek. Zobacz, jak zmienia
-            się Twoje samopoczucie w czasie.
+            {t.landing.feature3Desc}
           </p>
         </div>
 
@@ -321,10 +318,9 @@ const user = Astro.locals.user;
             stroke-linejoin="round"
             class="mb-4 text-purple-400"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg
           >
-          <h3 class="mb-2 text-lg font-semibold text-white">Prywatność i Szybkość</h3>
+          <h3 class="mb-2 text-lg font-semibold text-white">{t.landing.feature4Title}</h3>
           <p class="text-sm leading-relaxed text-blue-100/60">
-            Twoje dane są chronione bezpiecznymi regułami RLS w Supabase, a sama aplikacja działa błyskawicznie dzięki
-            Cloudflare Edge SSR. Zero spowolnień.
+            {t.landing.feature4Desc}
           </p>
         </div>
       </div>
@@ -339,7 +335,8 @@ const user = Astro.locals.user;
         <span class="font-semibold text-white">PomoStretch</span>
       </div>
       <p class="text-sm text-blue-100/50">
-        &copy; {new Date().getFullYear()} PomoStretch. Projekt MVP — 10xDevs.
+        &copy; {new Date().getFullYear()}
+        {t.landing.footerMvp}
       </p>
       <div class="flex gap-4 text-sm text-blue-100/70">
         <a href="https://github.com/Michal3run/mvp-pomostretch" class="transition-colors hover:text-purple-300"

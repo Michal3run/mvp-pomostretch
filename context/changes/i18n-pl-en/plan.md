@@ -679,10 +679,10 @@ Register new i18n risks (`R-15`, `R-16`) in `test-plan.md`, update PRD Non-Goal 
 
 #### Automated
 
-- [x] 3.1 Migration applies cleanly and is idempotent on re-run
-- [x] 3.2 SQL coverage check confirms 73 `pl` and 73 `en` rows with 0 missing English translations
-- [x] 3.3 RLS verification confirms `anon` is denied and `authenticated` has read-only `SELECT` access
-- [x] 3.4 Unit tests, lint, and build pass (`npm run test && npm run lint && npm run build`)
+- [x] 3.1 Migration applies cleanly and is idempotent on re-run — e723327
+- [x] 3.2 SQL coverage check confirms 73 `pl` and 73 `en` rows with 0 missing English translations — e723327
+- [x] 3.3 RLS verification confirms `anon` is denied and `authenticated` has read-only `SELECT` access — e723327
+- [x] 3.4 Unit tests, lint, and build pass (`npm run test && npm run lint && npm run build`) — e723327
 
 #### Manual
 
@@ -693,9 +693,9 @@ Register new i18n risks (`R-15`, `R-16`) in `test-plan.md`, update PRD Non-Goal 
 
 #### Automated
 
-- [ ] 4.1 Linting and strict TypeScript checks pass (`npm run lint`)
-- [ ] 4.2 Unit tests pass (`npm run test`)
-- [ ] 4.3 Astro build succeeds (`npm run build`)
+- [x] 4.1 Linting and strict TypeScript checks pass (`npm run lint`)
+- [x] 4.2 Unit tests pass (`npm run test`)
+- [x] 4.3 Astro build succeeds (`npm run build`)
 - [ ] 4.7 Pinned Polish E2E specs and RLS spec still pass (`npm run test:e2e`)
 
 #### Manual
