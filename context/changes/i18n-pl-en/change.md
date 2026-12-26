@@ -3,7 +3,7 @@ change_id: i18n-pl-en
 title: Add English language support so colleagues can use PomoStretch
 status: implementing
 created: 2026-12-18
-updated: 2026-12-25
+updated: 2026-12-26
 archived_at: null
 ---
 
